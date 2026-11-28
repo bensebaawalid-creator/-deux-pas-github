@@ -1,0 +1,16 @@
+# Déploiement de TEST d'À Deux Pas sur Netlify (a-deux-pas-test.netlify.app).
+# Les valeurs ci-dessous sont PUBLIQUES par nature (livrées au navigateur) :
+# URL du projet Supabase, clé publishable, clé de site Turnstile de TEST Cloudflare.
+# Aucun secret ici : les secrets serveur sont côté Supabase.
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_APP_ENV = "production"
+  VITE_SUPABASE_URL = "https://gbkhbfhriizpxjlknenf.supabase.co"
+  VITE_SUPABASE_ANON_KEY = "sb_publishable_G82LnIzqHZN1-WX1HcYCQA_Dg1qTUIk"
+  # Clé de site de TEST Cloudflare (valide toujours) : à remplacer par la vraie clé avant l'ouverture.
+  VITE_TURNSTILE_SITE_KEY = "1x00000000000000000000AA"
+  VITE_ADMIN_PATH = "/equipe"
