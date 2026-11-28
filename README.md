@@ -17,7 +17,6 @@ repas, eau, vêtements, chaussures, couvertures, produits d'hygiène.
 Prérequis : Node.js ≥ 20, PostgreSQL 16 (binaire local, sans Docker).
 
 ```bash
-cd a-deux-pas
 npm ci
 bash scripts/local-db.sh --reset --demo   # base locale + migrations + données de démonstration
 node dev/gateway.ts &                     # passerelle locale (RPC + fonction Edge réelle)
@@ -48,7 +47,7 @@ sans aucun appel réseau externe (tuiles et géocodage simulés).
 ## Architecture
 
 ```
-a-deux-pas/
+.
 ├── src/                      Frontend React + TypeScript strict + Vite + Tailwind
 │   ├── pages/                Accueil (carte), signalement, détail, mes actions, statistiques,
 │   │                         urgences, paramètres, associations, administration, pages légales

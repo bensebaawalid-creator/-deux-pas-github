@@ -10,8 +10,6 @@ Vous aurez besoin de :
 - ce dépôt GitHub ;
 - sur votre ordinateur : Node.js 20 ou plus récent et `openssl` (pour générer des secrets).
 
-> Recommandation : placez À Deux Pas dans **son propre dépôt GitHub**. Il cohabite aujourd'hui avec
-> le site LTPACK dans `a-deux-pas/` ; le site LTPACK refuse de servir ce dossier (`_redirects`).
 
 ---
 
@@ -25,7 +23,6 @@ Vous aurez besoin de :
 ## 2. Appliquer le schéma de base de données
 
 ```bash
-cd a-deux-pas
 npm ci
 npx supabase login
 npx supabase link --project-ref <REF>
@@ -106,7 +103,7 @@ Cloudflare → *Workers & Pages* → *Create* → *Pages* → *Connect to Git* :
 | --- | --- |
 | Production branch | votre branche principale |
 | Framework preset | None |
-| Root directory | `a-deux-pas` |
+| Root directory | (vide : racine du dépôt) |
 | Build command | `npm ci && npm run build` |
 | Build output directory | `dist` |
 
