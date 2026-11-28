@@ -83,9 +83,10 @@ revalide tout. Détails : [docs/SECURITE.md](docs/SECURITE.md).
 
 ## À savoir
 
-- **Logo provisoire** : le logo et la charte jointe au cahier des charges n'ont pas été reçus.
-  Un pictogramme temporaire (deux empreintes de pas) est utilisé ; pour le remplacer :
-  `public/favicon.svg`, `src/components/Logo.tsx`, puis `node scripts/gen-icons.mjs`.
+- **Logo** : le logo officiel fourni est conservé tel quel dans `brand/logo-officiel-source.png`.
+  L'application utilise une version vectorielle plate redessinée d'après lui (`brand/logo-mark.svg`,
+  `brand/logo-complet.svg`) : nette à toutes les tailles, sans halo ni effet 3D, conformément à la
+  charte. Après modification : `cp brand/logo-mark.svg public/ && node scripts/gen-icons.mjs`.
 - **Interface d'administration en français** uniquement (outil interne) ; l'application publique
   est disponible dans les six langues.
 - **Licence** : à choisir (`UNLICENSED` pour l'instant). Une licence libre comme l'AGPL-3.0 est adaptée à un service public ouvert.
