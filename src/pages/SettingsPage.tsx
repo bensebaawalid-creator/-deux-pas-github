@@ -74,7 +74,7 @@ function PushPanel() {
       ) : (
         <>
           <p className="text-sm">
-            <span className="font-semibold">{t("push.zone")} : </span>
+            <span className="font-semibold">{t("push.zone")}</span>{" — "}
             {center ? (center.label || t("push.zoneCurrent")) : <span className="text-muted">{t("push.zoneNone")}</span>}
           </p>
           <fieldset className="flex flex-wrap items-center gap-2">
@@ -82,7 +82,7 @@ function PushPanel() {
             {PUSH_RADII.map((r) => (
               <label key={r} className={`inline-flex min-h-11 cursor-pointer items-center rounded-xl px-4 font-semibold ring-1 ring-inset ${radius === r ? "bg-forest text-white ring-forest" : "bg-white ring-line"}`}>
                 <input type="radio" name="push-radius" className="sr-only" checked={radius === r} onChange={() => setRadius(r)} />
-                {r} km
+                {t("app.km", { km: r })}
               </label>
             ))}
           </fieldset>

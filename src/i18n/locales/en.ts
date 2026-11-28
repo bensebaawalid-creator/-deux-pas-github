@@ -6,6 +6,7 @@ export const en: Messages = {
     slogan: "Solidarity close to home.",
     skip: "Skip to content",
     loading: "Loading…",
+    km: "{{km}} km",
   },
   nav: {
     map: "Map",

@@ -6,6 +6,7 @@ export const ro: Messages = {
     slogan: "Solidaritate aproape de tine.",
     skip: "Mergi la conținut",
     loading: "Se încarcă…",
+    km: "{{km}} km",
   },
   nav: {
     map: "Hartă",

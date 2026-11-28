@@ -6,6 +6,7 @@ export const ar: Messages = {
     slogan: "التضامن بالقرب منك.",
     skip: "الانتقال إلى المحتوى",
     loading: "جارٍ التحميل…",
+    km: "{{km}} كم",
   },
   nav: {
     map: "الخريطة",

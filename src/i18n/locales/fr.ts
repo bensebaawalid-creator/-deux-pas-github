@@ -6,6 +6,7 @@ export const fr = {
     slogan: "La solidarité près de chez toi.",
     skip: "Aller au contenu",
     loading: "Chargement…",
+    km: "{{km}} km",
   },
   nav: {
     map: "Carte",

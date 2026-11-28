@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "À Deux Pas — la solidarité près de chez toi. Carte collaborative des besoins matériels des personnes sans domicile.",
   "type": "module",
-  "license": "AGPL-3.0-or-later",
+  "license": "UNLICENSED",
   "engines": {
     "node": ">=20"
   },

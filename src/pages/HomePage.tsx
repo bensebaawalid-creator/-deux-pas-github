@@ -105,7 +105,7 @@ export function HomePage() {
               className="min-h-11 rounded-xl border border-line bg-white px-3 text-sm font-semibold"
             >
               {RADII_KM.map((r) => (
-                <option key={r} value={r}>{t("home.radius")} · {r} km</option>
+                <option key={r} value={r}>{t("home.radius")} · {t("app.km", { km: r })}</option>
               ))}
             </select>
             <label className="sr-only" htmlFor="sort">{t("home.sortLabel")}</label>

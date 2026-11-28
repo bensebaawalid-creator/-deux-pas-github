@@ -6,6 +6,7 @@ export const uk: Messages = {
     slogan: "Солідарність поруч із тобою.",
     skip: "Перейти до вмісту",
     loading: "Завантаження…",
+    km: "{{km}} км",
   },
   nav: {
     map: "Мапа",
