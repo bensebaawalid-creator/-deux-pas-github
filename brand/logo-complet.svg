@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" role="img" aria-label="À Deux Pas — La solidarité près de chez toi.">
+  <title>À Deux Pas — La solidarité près de chez toi.</title>
+  <image href="logo-mark.svg" x="128" y="0" width="64" height="64"/>
+  <text x="160" y="104" text-anchor="middle" font-family="Manrope, Inter, sans-serif" font-weight="800" font-size="38"><tspan fill="#28634F">À Deux </tspan><tspan fill="#D98510">Pas</tspan></text>
+  <rect x="70" y="113" width="180" height="2.5" rx="1.25" fill="#E8A21A"/>
+  <text x="160" y="134" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#1D4A3B">La solidarité près de chez toi.</text>
+</svg>
