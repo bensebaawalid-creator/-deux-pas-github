@@ -160,10 +160,16 @@ export function createApiHandler(deps: ApiDeps) {
     if (path === "/reports") {
       return { status: 201, body: await createReport(body, photo, ip, key) };
     }
-    if ((m = path.match(/^\/needs\/([^/]+)\/reconfirm$/))) {
-      if (!UUID_RE.test(m[1]!)) throw new ApiError("bad_request");
+    if (path === "/needs/reconfirm") {
+      // Plusieurs besoins d'une même zone, une seule vérification anti-robot.
+      const ids = Array.isArray(body.need_ids) ? body.need_ids : [];
+      if (ids.length < 1 || ids.length > 7 || !ids.every((x) => typeof x === "string" && UUID_RE.test(x))) {
+        throw new ApiError("bad_request");
+      }
       await requireCaptcha(body, ip);
-      return { status: 200, body: await deps.db.call("reconfirm_need", [m[1], key, null]) };
+      const items: unknown[] = [];
+      for (const id of new Set(ids as string[])) items.push(await deps.db.call("reconfirm_need", [id, key, null]));
+      return { status: 200, body: { items } };
     }
     if ((m = path.match(/^\/needs\/([^/]+)\/help$/))) {
       if (!UUID_RE.test(m[1]!)) throw new ApiError("bad_request");

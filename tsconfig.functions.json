@@ -2,7 +2,10 @@
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.functions.tsbuildinfo",
     "target": "ES2022",
-    "lib": ["ES2023", "DOM"],
+    "lib": [
+      "ES2023",
+      "DOM"
+    ],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
@@ -12,7 +15,12 @@
     "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
     "skipLibCheck": true,
-    "types": []
+    "types": [],
+    "erasableSyntaxOnly": true
   },
-  "include": ["supabase/functions/api", "supabase/functions/cron", "supabase/functions/deno-shims.d.ts"]
+  "include": [
+    "supabase/functions/api",
+    "supabase/functions/cron",
+    "supabase/functions/deno-shims.d.ts"
+  ]
 }

@@ -2,8 +2,12 @@
 import { ERROR_CODES, type ErrorCode } from "./domain.ts";
 
 export class ApiError extends Error {
-  constructor(public code: ErrorCode, public status = 400) {
+  code: ErrorCode;
+  status: number;
+  constructor(code: ErrorCode, status = 400) {
     super(code);
+    this.code = code;
+    this.status = status;
   }
 }
 

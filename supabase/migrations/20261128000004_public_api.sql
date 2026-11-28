@@ -48,7 +48,9 @@ create or replace function public.public_config() returns jsonb
 language sql stable security definer set search_path = pg_catalog as $$
   select jsonb_build_object(
     'environment', app.setting('environment') #>> '{}',
-    'help_intent_ttl_hours', app.setting_int('help_intent_ttl_hours'))
+    'help_intent_ttl_hours', app.setting_int('help_intent_ttl_hours'),
+    'cell_m_consented', app.setting_int('cell_m_consented'),
+    'cell_m_anonymous', app.setting_int('cell_m_anonymous'))
 $$;
 
 -- Besoins visibles autour d'un point. Ne renvoie que des données publiques :

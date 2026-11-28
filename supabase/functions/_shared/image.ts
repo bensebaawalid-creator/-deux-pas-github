@@ -30,8 +30,10 @@ function ascii(b: Uint8Array, off: number, len: number): string {
 }
 
 export class ImageError extends Error {
-  constructor(public code: "photo_invalid" | "photo_too_large") {
+  code: "photo_invalid" | "photo_too_large";
+  constructor(code: "photo_invalid" | "photo_too_large") {
     super(code);
+    this.code = code;
   }
 }
 

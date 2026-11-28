@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* Charte À Deux Pas */
+@theme {
+  --color-forest: #28634f;
+  --color-forest-dark: #1d4a3b;
+  --color-sage: #b8d5c0;
+  --color-sage-light: #e3efe6;
+  --color-paper: #f6f8f3;
+  --color-amber: #e8ad66;
+  --color-amber-light: #f8e6cf;
+  --color-ink: #20352c;
+  --color-muted: #4b5f55;
+  --color-line: #d7e3da;
+  --color-danger: #a3261b;
+
+  --font-display: "Manrope Variable", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(32 53 44 / 0.06), 0 6px 20px rgb(32 53 44 / 0.06);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+}
+
+:lang(ar) body,
+:lang(ar) .font-display {
+  font-family: "Noto Sans Arabic", var(--font-sans);
+  letter-spacing: 0;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Focus visible et cohérent pour la navigation au clavier */
+:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Animations légères, désactivables (préférence système ou réglage de l'application) */
+@keyframes adp-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise {
+  animation: adp-rise 0.28s ease-out both;
+}
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Boîtes de dialogue natives (focus piégé par le navigateur) */
+dialog.adp-dialog {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 34rem;
+  max-height: 92dvh;
+  border: 0;
+  padding: 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 -8px 40px rgb(32 53 44 / 0.18);
+}
+@media (min-width: 640px) {
+  dialog.adp-dialog {
+    margin: auto;
+    border-radius: 1.5rem;
+  }
+}
+dialog.adp-dialog::backdrop {
+  background: rgb(32 53 44 / 0.45);
+}
+dialog.adp-dialog[open] {
+  animation: adp-rise 0.22s ease-out both;
+}
+
+/* Leaflet : intégration à la charte */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #e9eee8;
+}
+.leaflet-control-attribution {
+  font-size: 11px;
+  background: rgb(255 255 255 / 0.85) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--color-forest);
+}
+.adp-marker {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--color-forest);
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgb(32 53 44 / 0.28);
+  white-space: nowrap;
+  font: 600 12px/1 var(--font-sans);
+}
+.adp-marker.is-planned {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+.adp-marker.is-delivered {
+  background: #fff;
+  color: var(--color-forest);
+  border-color: var(--color-sage);
+}
+.adp-marker.is-demo {
+  outline: 2px dashed var(--color-amber);
+  outline-offset: 1px;
+}
+.adp-cluster {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgb(40 99 79 / 0.92);
+  color: #fff;
+  border: 3px solid var(--color-sage);
+  font: 700 14px/1 var(--font-display);
+}
+.leaflet-marker-icon:focus-visible .adp-marker,
+.leaflet-marker-icon:focus-visible .adp-cluster {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 2px;
+}
+[dir="rtl"] .leaflet-control-zoom {
+  direction: ltr;
+}
+
+/* Barre de défilement horizontale discrète pour les filtres */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accueil mobile : les contrôles de zoom passent sous la barre de recherche flottante */
+@media (max-width: 1023px) {
+  .adp-home-map .leaflet-top {
+    top: calc(env(safe-area-inset-top) + 12.5rem);
+  }
+  .adp-home-map .leaflet-top.leaflet-left {
+    left: auto;
+    right: 0;
+  }
+}

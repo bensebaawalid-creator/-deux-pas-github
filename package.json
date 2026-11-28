@@ -18,7 +18,7 @@
     "test:e2e": "vitest run --project e2e",
     "test:all": "vitest run",
     "db:local": "bash scripts/local-db.sh",
-    "dev:gateway": "node dev/gateway.mjs",
+    "dev:gateway": "node dev/gateway.ts",
     "vapid": "node scripts/gen-vapid.mjs"
   },
   "dependencies": {
@@ -39,6 +39,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "6.10.0",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.13",
@@ -51,6 +52,7 @@
     "@vitejs/plugin-react": "5.2.0",
     "axe-core": "4.14.1",
     "jsdom": "26.1.0",
+    "playwright": "1.63.0",
     "postgres": "3.4.9",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",

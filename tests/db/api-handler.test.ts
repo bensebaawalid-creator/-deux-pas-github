@@ -146,6 +146,17 @@ describe("api : aide, jetons, abus, notifications", () => {
     expect((await sql.unsafe(`select moderation from app.reports`))[0]!.moderation).toBe("removed");
   });
 
+  it("reconfirme plusieurs besoins d'une zone avec une seule vérification", async () => {
+    const rep = await (await post("/reports", { ...CAPTCHA, ...PARIS, categories: ["meal", "blankets"] })).json();
+    expect((await post("/needs/reconfirm", { need_ids: rep.need_ids })).status).toBe(403);
+    const res = await post("/needs/reconfirm", { ...CAPTCHA, need_ids: rep.need_ids });
+    expect(res.status).toBe(200);
+    expect((await res.json()).items).toHaveLength(2);
+    const rows = await sql.unsafe(`select confirmations from app.needs`);
+    expect(rows.every((r) => r.confirmations === 2)).toBe(true);
+    expect((await post("/needs/reconfirm", { ...CAPTCHA, need_ids: ["pas-un-uuid"] })).status).toBe(400);
+  });
+
   it("refuse les identifiants et jetons malformés", async () => {
     expect((await post("/needs/1;drop/help", CAPTCHA)).status).toBe(400);
     expect((await post("/help/action", { token: "r_abc", action: "deliver" })).status).toBe(404);

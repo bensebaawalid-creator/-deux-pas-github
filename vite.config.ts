@@ -15,7 +15,9 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ["favicon.svg", "icons/apple-touch-icon.png"],
       injectManifest: {
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2,webmanifest}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
+        // Modules réservés aux associations et à l'équipe : chargés à la demande, jamais précachés.
+        globIgnores: ["**/supabase-*.js", "**/AdminPage-*.js", "**/AssociationPage-*.js"],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
       manifest: {
